@@ -6,12 +6,15 @@ import contract from './contract.json' with { type: 'json' };
 export const VERSION = '0.1.0';
 type Args = Record<string, unknown> & { slug: string; slugs: string[]; criteria?: string[]; query: string; constraints?: Constraints; limit?: number; since?: string; category?: string; task: string; platform?: string; commercial_use?: boolean; local_only?: boolean };
 
+/** Slugs are lower case. The hosted server reads "OCRmyPDF" as "ocrmypdf", so this adapter does too. */
+const slug = (v: string) => v.trim().toLowerCase();
+
 const RUN: Record<string, (c: KobyClient, a: Args) => Promise<Json>> = {
   search_tools: (c, a) => c.search(a.query, a.constraints, a.limit),
-  get_tool: (c, a) => c.getTool(a.slug),
-  compare_tools: (c, a) => c.compare(a.slugs, a.criteria),
+  get_tool: (c, a) => c.getTool(slug(a.slug)),
+  compare_tools: (c, a) => c.compare(a.slugs.map(slug), a.criteria),
   find_free_alternatives: (c, a) => c.search(a.task, { free_only: true, ...(a.platform ? { platforms: [a.platform] as NonNullable<Constraints['platforms']> } : {}), ...(a.commercial_use ? { commercial_use: true } : {}), ...(a.local_only ? { execution: 'local' as const } : {}) }, Math.min(a.limit ?? 5, 10)),
-  get_integration_details: (c, a) => c.getIntegration(a.slug),
+  get_integration_details: (c, a) => c.getIntegration(slug(a.slug)),
   get_recent_changes: (c, a) => c.changes({ ...(a.since ? { since: a.since } : {}), ...(a.category ? { category: a.category } : {}), limit: a.limit ?? 20 }),
 };
 
