@@ -10,8 +10,10 @@ Nothing below has been published. Each step is the owner's to run. Do not say Ko
 
 ## GitHub
 
+The repository exists and is private. Read it and its history once more, then make it public:
+
 ```bash
-gh repo create kaveladevs/koby-mcp --public --source=. --remote=origin --push
+gh repo edit kaveladevs/koby-mcp --visibility public --accept-visibility-change-consequences
 ```
 
 CI runs on every push to `main`. The release workflow publishes to npm only when a maintainer starts it and needs the secret `NPM_TOKEN`; publishing from a laptop, as below, does not need it.
