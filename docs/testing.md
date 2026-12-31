@@ -1,6 +1,6 @@
 # What was tested
 
-31 December 2026, macOS, Node.js 24.19.0. The hosted server at `https://koby.page/mcp` is live. The npm package is not published yet, so the local adapter was run from the tarball that `npm pack` builds.
+31 December 2026, macOS, Node.js 24.19.0. The hosted server at `https://koby.page/mcp` is live. The npm package is not published, so `npx koby-mcp` has not been run. Local runs were made from source or from the tarball that `npm pack` builds.
 
 | Check | Result |
 | --- | --- |
@@ -18,4 +18,4 @@
 | Skill | Valid with `claude plugin validate` and `gh skill publish --dry-run`. How often it triggers has not been measured |
 | `npx -y koby-mcp` | Not run: it needs the published package |
 
-Repeat after release: `npm run check`, then `claude mcp add koby -- npx -y koby-mcp`.
+Repeat after release: `npm run check`, then `claude mcp add --transport http koby https://koby.page/mcp` and `claude mcp list` to confirm the hosted endpoint connects.
