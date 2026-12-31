@@ -4,8 +4,6 @@ Let your agent find the right tool for a task. Koby is a registry of MCP servers
 
 This repository holds the open-source client side: a local MCP server, a small TypeScript client and an Agent Skill. All of them read the registry. None of them installs or runs a tool it finds.
 
-> **Status:** 0.1.0, not published yet. `https://koby.page/mcp` and the npm package work once the first release is out.
-
 ## Connect
 
 Hosted, nothing to install:

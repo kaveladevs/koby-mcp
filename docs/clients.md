@@ -1,6 +1,6 @@
 # Client setup
 
-Formats were checked against each client's documentation on 30 December 2026. "Tested" says what was run, and against what. The hosted address is not live yet, so nothing here has been tested against `https://koby.page`.
+Formats were checked against each client's documentation on 30 December 2026. "Tested" says what was run. Claude Code was run against `https://koby.page`; for the other clients only the format was checked.
 
 | Client | Hosted (`https://koby.page/mcp`) | Local (`npx -y koby-mcp`) | Tested |
 | --- | --- | --- | --- |

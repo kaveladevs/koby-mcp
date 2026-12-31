@@ -6,7 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions follow [SemVer]
 
 ## [0.1.0]
 
-Not published yet.
+First release.
 
 ### Added
 - Local stdio MCP server with six read-only tools
