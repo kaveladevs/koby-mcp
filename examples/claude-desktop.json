@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "koby": { "command": "npx", "args": ["-y", "koby-mcp"] }
+  }
+}

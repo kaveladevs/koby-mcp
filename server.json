@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "page.koby/koby",
+  "title": "Koby",
+  "description": "Find tools for a task by cost, licence and platform. Every fact has an official source. Read-only.",
+  "version": "0.1.0",
+  "websiteUrl": "https://koby.page",
+  "repository": { "url": "https://github.com/kaveladevs/koby-mcp", "source": "github" },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "koby-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "KOBY_API_KEY", "description": "Optional key for higher limits", "isRequired": false, "isSecret": true },
+        { "name": "KOBY_API_URL", "description": "Registry address", "isRequired": false, "default": "https://koby.page" }
+      ]
+    }
+  ],
+  "remotes": [{ "type": "streamable-http", "url": "https://koby.page/mcp" }]
+}

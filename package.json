@@ -1,0 +1,32 @@
+{
+  "name": "koby-mcp",
+  "version": "0.1.0",
+  "description": "Search the Koby tool registry from an AI agent: MCP servers, APIs, CLIs and libraries with sourced facts. Read-only.",
+  "mcpName": "page.koby/koby",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://koby.page/developers",
+  "repository": { "type": "git", "url": "git+https://github.com/kaveladevs/koby-mcp.git" },
+  "bugs": "https://github.com/kaveladevs/koby-mcp/issues",
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "ai-agents", "tool-discovery", "agent-skills"],
+  "bin": { "koby-mcp": "dist/cli.mjs" },
+  "exports": { ".": { "types": "./dist/index.d.mts", "default": "./dist/index.mjs" } },
+  "files": ["dist", "skills", "server.json", "README.md", "CHANGELOG.md", "LICENSE"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "check": "npm run typecheck && npm run build && npm test",
+    "prepack": "npm run build"
+  },
+  "dependencies": { "@modelcontextprotocol/server": "2.6.0" },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@types/node": "24.19.5",
+    "ajv": "8.21.0",
+    "ajv-formats": "3.0.1",
+    "tsdown": "0.23.13",
+    "typescript": "7.1.2"
+  }
+}

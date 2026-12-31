@@ -1,0 +1,11 @@
+# Hosted
+[mcp_servers.koby]
+url = "https://koby.page/mcp"
+# bearer_token_env_var = "KOBY_API_KEY"
+
+# Local instead: use one of the two, not both
+# [mcp_servers.koby]
+# command = "npx"
+# args = ["-y", "koby-mcp"]
+# env_vars = ["KOBY_API_KEY"]
+# startup_timeout_sec = 30

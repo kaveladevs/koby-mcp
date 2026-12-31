@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "koby": {
+      "type": "http",
+      "url": "https://koby.page/mcp",
+      "tools": ["search_tools", "get_tool", "compare_tools", "find_free_alternatives", "get_integration_details", "get_recent_changes"]
+    }
+  }
+}
