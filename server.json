@@ -5,20 +5,14 @@
   "description": "Find tools for a task by cost, licence and platform. Every fact has an official source. Read-only.",
   "version": "0.1.0",
   "websiteUrl": "https://koby.page",
-  "repository": { "url": "https://github.com/kaveladevs/koby-mcp", "source": "github" },
-  "packages": [
+  "repository": {
+    "url": "https://github.com/kaveladevs/koby-mcp",
+    "source": "github"
+  },
+  "remotes": [
     {
-      "registryType": "npm",
-      "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "koby-mcp",
-      "version": "0.1.0",
-      "runtimeHint": "npx",
-      "transport": { "type": "stdio" },
-      "environmentVariables": [
-        { "name": "KOBY_API_KEY", "description": "Optional key for higher limits", "isRequired": false, "isSecret": true },
-        { "name": "KOBY_API_URL", "description": "Registry address", "isRequired": false, "default": "https://koby.page" }
-      ]
+      "type": "streamable-http",
+      "url": "https://koby.page/mcp"
     }
-  ],
-  "remotes": [{ "type": "streamable-http", "url": "https://koby.page/mcp" }]
+  ]
 }
