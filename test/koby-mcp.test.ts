@@ -86,6 +86,14 @@ test('the built stdio server lists the contract and forwards calls', async () =>
     assert.equal(missing.isError, true);
     assert.match(JSON.stringify(missing.content), /tool_not_found/);
 
+    // Same as the hosted server: mixed case is accepted and sent as lower case.
+    reply = () => ({ body: {} });
+    await client.callTool({ name: 'get_tool', arguments: { slug: 'DuckDB' } });
+    assert.equal(seen.at(-1)!.url, '/api/v1/tools/duckdb');
+    reply = () => ({ body: { rows: [] } });
+    await client.callTool({ name: 'compare_tools', arguments: { slugs: ['DuckDB', 'SQLite'] } });
+    assert.deepEqual((seen.at(-1)!.body as { slugs: string[] }).slugs, ['duckdb', 'sqlite']);
+
     const bad = await client.callTool({ name: 'compare_tools', arguments: { slugs: ['only-one'] } });
     assert.equal(bad.isError, true);
 

@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions follow [SemVer]
 
 ## [Unreleased]
 
+### Changed
+- Tool slugs are accepted in any letter case and sent to the API in lower case, like the hosted server (the contract schema allows upper case)
+
 ## [0.1.0]
 
 First release.

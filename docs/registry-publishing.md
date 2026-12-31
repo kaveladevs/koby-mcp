@@ -16,9 +16,17 @@ The repository exists and is private. Read it and its history once more, then ma
 gh repo edit kaveladevs/koby-mcp --visibility public --accept-visibility-change-consequences
 ```
 
-CI runs on every push to `main`. The release workflow publishes to npm only when a maintainer starts it and needs the secret `NPM_TOKEN`; publishing from a laptop, as below, does not need it.
+CI runs on every push to `main`. The release workflow publishes to npm only when a maintainer starts it and the "release" environment approves it. It uses npm trusted publishing (OpenID Connect), so the repository holds no npm token. Set it up once, before the first release:
+
+1. On npmjs.com, open the package `koby-mcp` → Settings → Trusted publisher → GitHub Actions. Enter the organisation `kaveladevs`, the repository `koby-mcp`, the workflow file `release.yml` and the environment `release`. (For a package that does not exist yet, publish the first version from a laptop, as below, and then add the trusted publisher.)
+2. Delete the repository secret `NPM_TOKEN` if one was ever created, and revoke the token on npmjs.com.
+3. Optionally, in the package settings, require two-factor authentication and disallow tokens, so that trusted publishing is the only way to publish.
 
 ## npm
+
+Preferred: start the "Release to npm" workflow (Actions tab) after the trusted publisher above is set up. It runs the checks and publishes with provenance.
+
+From a laptop (needed once for a package that does not exist yet):
 
 ```bash
 npm run check
@@ -36,7 +44,7 @@ Check: `npm view koby-mcp version` prints the version.
 
 ## Official MCP Registry
 
-The name starts with `page.koby`, so the registry asks for proof that you control `koby.page`: a TXT record on the domain itself (not on a subdomain) that holds a public key. Signing needs OpenSSL 3 or newer. macOS ships LibreSSL as `/usr/bin/openssl`, which cannot do this, so the commands call Homebrew's.
+The name starts with `page.koby`, so the registry asks for proof that you control `koby.page`: a TXT record on the domain itself (not on a subdomain) that holds a public key. Signing needs OpenSSL 3 or newer. macOS ships LibreSSL as `/usr/bin/openssl`, which cannot do this, so use a build of OpenSSL 3 or 4 (for example Homebrew's) and write its path below as `<openssl>`. `<key file>` is a path outside this repository, for example in a folder only you can read. Never commit the key and never paste it into an issue, a chat or a log.
 
 1. Install the publisher.
 
@@ -44,14 +52,14 @@ The name starts with `page.koby`, so the registry asks for proof that you contro
 brew install mcp-publisher
 ```
 
-2. Create the key outside the repository and print the record.
+2. Create the key and print the record.
 
 ```bash
-mkdir -p ~/.config/koby && /opt/homebrew/bin/openssl genpkey -algorithm Ed25519 -out ~/.config/koby/mcp-registry-key.pem && chmod 600 ~/.config/koby/mcp-registry-key.pem
+umask 077 && <openssl> genpkey -algorithm Ed25519 -out <key file>
 ```
 
 ```bash
-echo "v=MCPv1; k=ed25519; p=$(/opt/homebrew/bin/openssl pkey -in ~/.config/koby/mcp-registry-key.pem -pubout -outform DER | tail -c 32 | base64)"
+echo "v=MCPv1; k=ed25519; p=$(<openssl> pkey -in <key file> -pubout -outform DER | tail -c 32 | base64)"
 ```
 
 3. Add that line as a TXT record on `koby.page` and wait a few minutes. Check it:
@@ -60,10 +68,14 @@ echo "v=MCPv1; k=ed25519; p=$(/opt/homebrew/bin/openssl pkey -in ~/.config/koby/
 dig +short TXT koby.page | grep MCPv1
 ```
 
-4. Sign in and publish. The sign-in lasts five minutes. The registry's own guide reads the key from OpenSSL's text output; OpenSSL 4 prints that differently, so this command reads the key bytes instead and works with both.
+4. Sign in and publish. The sign-in lasts five minutes. First look at `mcp-publisher login dns --help`: if this version can read the key from a file, an environment variable or standard input, use that. As far as we know, `mcp-publisher login dns` takes the key only as the argument `--private-key <hex>`; if the help shows no other option, the key is visible to other users of the machine (`ps`) while the command runs, and ends up in the shell history. Then do it on a machine only you use, keep it out of the history, and replace the key afterwards (create a new one, change the TXT record, remove the old record). The key bytes are read from the PEM file like this, which works with OpenSSL 3 and 4:
 
 ```bash
-mcp-publisher login dns --domain koby.page --private-key "$(/opt/homebrew/bin/openssl pkey -in ~/.config/koby/mcp-registry-key.pem -outform DER | tail -c 32 | xxd -p -c 64)"
+<openssl> pkey -in <key file> -outform DER | tail -c 32 | xxd -p -c 64
+```
+
+```bash
+mcp-publisher login dns --domain koby.page --private-key <the hex printed above>
 ```
 
 ```bash
