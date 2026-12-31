@@ -1,0 +1,11 @@
+{
+  "name": "koby",
+  "version": "0.1.0",
+  "description": "Find the right tool for a task. Koby searches MCP servers, APIs, CLIs and open-source software, and every fact links to its official source. Read-only.",
+  "mcpServers": {
+    "koby": {
+      "httpUrl": "https://koby.page/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

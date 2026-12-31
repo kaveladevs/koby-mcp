@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "koby": {
+      "type": "http",
+      "url": "https://koby.page/mcp"
+    }
+  }
+}

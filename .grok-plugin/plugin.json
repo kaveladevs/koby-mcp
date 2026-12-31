@@ -1,0 +1,17 @@
+{
+  "name": "koby",
+  "version": "0.1.0",
+  "description": "Find the right tool for a task with the hosted Koby MCP server. Koby searches MCP servers, APIs, CLIs and open-source software; every fact about cost, licence and platform links to its official source. Read-only, no sign-in.",
+  "author": {
+    "name": "KAVELA LTD",
+    "url": "https://koby.page"
+  },
+  "homepage": "https://koby.page/developers",
+  "repository": "https://github.com/kaveladevs/koby-mcp",
+  "license": "MIT",
+  "keywords": [
+    "koby",
+    "koby.page",
+    "koby tool search"
+  ]
+}
