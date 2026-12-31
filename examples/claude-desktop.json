@@ -1,5 +1,5 @@
 {
   "mcpServers": {
-    "koby": { "command": "npx", "args": ["-y", "koby-mcp"] }
+    "koby": { "command": "node", "args": ["/absolute/path/to/koby-mcp/dist/cli.mjs"] }
   }
 }
