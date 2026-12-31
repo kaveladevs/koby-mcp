@@ -2,7 +2,7 @@
 
 Formats were checked against each client's documentation on 30 December 2026. "Tested" says what was run. Claude Code was run against `https://koby.page`; for the other clients only the format was checked.
 
-| Client | Hosted (`https://koby.page/mcp`) | Local (`npx -y koby-mcp`) | Tested |
+| Client | Hosted (`https://koby.page/mcp`) | Local (from source) | Tested |
 | --- | --- | --- | --- |
 | Claude Code | yes | yes | See [testing.md](testing.md) |
 | Codex | yes | yes | See [testing.md](testing.md) |
@@ -13,14 +13,27 @@ Formats were checked against each client's documentation on 30 December 2026. "T
 
 No sign-in is needed. For higher limits send `Authorization: Bearer <key>`.
 
+Local means building from source. The npm package is not published, so `npx koby-mcp` does not work yet:
+
+```bash
+git clone https://github.com/kaveladevs/koby-mcp
+cd koby-mcp
+npm install
+npm run build
+```
+
+Then start `node /absolute/path/to/koby-mcp/dist/cli.mjs` wherever a client asks for a command.
+
 ## Claude Code
 
 ```bash
 claude mcp add --transport http koby https://koby.page/mcp
 ```
 
+Local, from source:
+
 ```bash
-claude mcp add koby -- npx -y koby-mcp
+claude mcp add koby -- node /absolute/path/to/koby-mcp/dist/cli.mjs
 ```
 
 With a key: add `--header "Authorization: Bearer <key>"` to the first, or `--env KOBY_API_KEY=<key>` after the name in the second.
@@ -34,14 +47,15 @@ With a key: add `--header "Authorization: Bearer <key>"` to the first, or `--env
 codex mcp add koby --url https://koby.page/mcp
 ```
 
+Local, from source:
+
 ```bash
-codex mcp add koby -- npx -y koby-mcp
+codex mcp add koby -- node /absolute/path/to/koby-mcp/dist/cli.mjs
 ```
 
 Or edit `~/.codex/config.toml`: [`examples/codex.toml`](../examples/codex.toml). The CLI, the IDE extension and the desktop app share this file.
 
 - With a key: `--bearer-token-env-var KOBY_API_KEY`.
-- The first `npx` start downloads the package and can take longer than the default 10 seconds. The example raises `startup_timeout_sec` to 30.
 
 ## Claude Desktop
 
@@ -50,7 +64,7 @@ Hosted: **Settings, Connectors, Add, Add custom connector**, enter `https://koby
 - The Free plan allows one custom connector. On Team and Enterprise an owner adds it for the organisation.
 - Claude connects from Anthropic's cloud, so a server on your own machine cannot be reached this way.
 
-Local: **Settings, Developer, Edit Config**, add [`examples/claude-desktop.json`](../examples/claude-desktop.json), then quit and reopen the app.
+Local, from source: **Settings, Developer, Edit Config**, add an entry that runs `node` with the absolute path to `dist/cli.mjs` (the shape of [`examples/claude-desktop.json`](../examples/claude-desktop.json), with `"command": "node"` and that path as the argument), then quit and reopen the app.
 
 ## Cursor
 

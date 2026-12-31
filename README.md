@@ -16,13 +16,19 @@ claude mcp add --transport http koby https://koby.page/mcp
 codex mcp add koby --url https://koby.page/mcp
 ```
 
-Local, for clients that only start programs (Node.js 22 or newer):
+Setup for Claude Desktop, Cursor, VS Code and GitHub Copilot is in [docs/clients.md](docs/clients.md).
+
+To run the local stdio server instead, build it from source (Node.js 22 or newer). The npm package is not published, so `npx koby-mcp` does not work yet:
 
 ```bash
-claude mcp add koby -- npx -y koby-mcp
+git clone https://github.com/kaveladevs/koby-mcp
+cd koby-mcp
+npm install
+npm run build
+claude mcp add koby -- node /absolute/path/to/koby-mcp/dist/cli.mjs
 ```
 
-Setup for Claude Desktop, Cursor, VS Code and GitHub Copilot is in [docs/clients.md](docs/clients.md). Both routes give the same six tools and the same live data.
+The hosted and local servers give the same six tools and the same live data.
 
 Then ask: *"Use Koby to find a free tool that aligns subtitles with audio and runs on my Mac."*
 

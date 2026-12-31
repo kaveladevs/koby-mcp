@@ -34,17 +34,26 @@ after(() => http.close());
 
 const CHANGES = { schema_version: '1.0.0', since: '2026-12-01T00:00:00.000Z', data: [], page: { next_cursor: null, limit: 5 } };
 
-test('server.json passes the official schema and matches package.json', () => {
+test('server.json passes the official schema, is remote-only and matches package.json', () => {
   const ajv = new Ajv({ strict: false, allErrors: true });
   (addFormats as unknown as (a: Ajv) => void)(ajv);
-  const server = JSON.parse(read('../server.json')) as { name: string; version: string; description: string; packages: { version: string; identifier: string }[] };
+  const server = JSON.parse(read('../server.json')) as {
+    name: string;
+    version: string;
+    description: string;
+    packages?: unknown[];
+    remotes?: { type: string; url: string }[];
+  };
   const pkg = JSON.parse(read('../package.json')) as { name: string; version: string; mcpName: string };
   const ok = ajv.compile(JSON.parse(read('./server.schema.json')) as object)(server as unknown);
   assert.ok(ok, JSON.stringify(ajv.errors));
+  assert.equal(server.name, 'page.koby/koby');
   assert.equal(server.name, pkg.mcpName);
   assert.equal(server.version, pkg.version);
-  assert.equal(server.packages[0]!.version, pkg.version);
-  assert.equal(server.packages[0]!.identifier, pkg.name);
+  assert.equal(server.packages?.length ?? 0, 0);
+  const [remote] = server.remotes ?? [];
+  assert.equal(remote?.type, 'streamable-http');
+  assert.equal(remote?.url, 'https://koby.page/mcp');
   assert.ok(server.description.length <= 100);
 });
 
